@@ -58,6 +58,16 @@ input:focus{outline:2px solid var(--blue);border-color:transparent}
 .cmd{direction:ltr;text-align:start;font-family:ui-monospace,Menlo,monospace;color:var(--mute);font-size:13px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:#0e1a3d;border:1px solid var(--blue);padding:12px 20px;border-radius:12px;transition:.3s;z-index:30}
 .toast.show{transform:translate(-50%,0)}
+.tree{background:#060a16;border:1px solid var(--line);border-radius:12px;padding:14px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:14px;margin:12px 0}.tc{color:var(--blue2);font-weight:700}.tch{margin-left:22px;margin-top:8px}.ok{color:#22c55e;font-weight:700}
+select{background:#060a16;border:1px solid var(--line);color:var(--text);padding:11px 12px;border-radius:10px;font-size:14px;font-family:inherit;width:100%}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cbtn{background:#0a1430;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);cursor:pointer;text-align:start;font-family:inherit;transition:.2s}
+.cbtn:hover{border-color:var(--blue);transform:translateY(-2px)}
+.cbtn b{display:block;direction:ltr;text-align:start;font-family:ui-monospace,Menlo,monospace;color:var(--blue2)}
+.cbtn small{color:var(--mute);font-size:12px;display:flex;align-items:center;gap:6px;margin-top:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block}.dot.off{background:#44507a}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:#10224f;border:1px solid var(--blue);border-radius:20px;padding:4px 10px;font-size:13px}.chip a{cursor:pointer;color:var(--blue2);margin-inline-start:6px}
+.padd{display:flex;gap:8px;margin-top:8px}.padd input{flex:1}
 .note{background:#0c1a3d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--mute);font-size:13px;line-height:1.5;margin-bottom:16px}
 .hide{display:none!important}.back{background:none;border:0;color:var(--blue2);cursor:pointer;font-size:14px;margin-bottom:14px;padding:0;font-family:inherit}
 </style>
@@ -93,9 +103,9 @@ ckb:["بۆتی لازیۆن سی","بۆتەکەت بەو شێوەیەی دەتە
 bdn:["بوتێ لازیۆن سی","بوتێ خوە ب ڕێکا خوە بەڕێڤە ببە.","ب دیسکۆرد بچە ژۆر، بوتێ لازیۆن سی بۆ سێرڤەرێ خوە زێدە بکە و ژ یەک داشبۆرد ڕێک بخە.","چوونە ژۆر ب دیسکۆرد","چوونە دەر","سێرڤەرەکێ هەلبژێرە","زێدەکرنا بوتی","ڕێکخستن","← هەمی سێرڤەر","پاراستن","هاتە پاراستن ✓","نوکە دێ هێت","گشتی","دەنگێ دەمکی","بخێرهاتن و بانگهێشتکەر","پەیاما ئۆتۆماتیک","Daily LC","تۆمارا سێرڤەری","زمان","پرۆفایلێ من","باڵانس","لێڤڵێ ئەکاونتی","چالاککرن","پارەیێ ڕۆژانە (LC)","کۆدا خوە وەرگرە","کۆدا تە","کۆپی","هاتە کۆپیکرن ✓","د سێرڤەری دا بنڤیسە:","کۆدا پاشتر پشتی","ژوورێن دەنگێ دەمکی بۆ ئەندامێن تە.","بخێرهاتنا ئەندامێن نوی و دیتنا کێ بانگ کرینە.","هنارتنا پەیامێن ئۆتۆماتیک.","هەر ٢٤ دەمژمێران کۆدەکێ دێ هێتە دان. کۆپی بکە و د سێرڤەری دا daily کۆدەکە بنڤیسە.","هەمی ڕووداوێن سێرڤەرێ خوە تۆمار بکە.","چ سێرڤەر نەهاتنە دیتن.","دۆخێ تاقیکرنێ: backend (API_BASE) ببەستە.","تایبەتمەندی","تایبەتمەندیەکێ ژ لیستێ هەلبژێرە."]};
 const $=s=>document.querySelector(s);
 const mem={};
-const get=k=>{try{return sessionStorage.getItem(k)}catch(e){return mem[k]||null}};
-const set=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){mem[k]=v}};
-const del=k=>{try{sessionStorage.removeItem(k)}catch(e){delete mem[k]}};
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return mem[k]||null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){mem[k]=v}};
+const del=k=>{try{localStorage.removeItem(k)}catch(e){delete mem[k]}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let lang=get("lang")||"en",view="login",token=null,me=null,guilds=[],cur=null,settings={},curTab="ov",prof={balance:0,level:1};
 const t=i=>(T[lang]||T.en)[i];
@@ -124,8 +134,8 @@ const api=(p,o={})=>fetch(CONFIG.API_BASE+p,{...o,headers:{Authorization:"Bearer
 async function init(){
  applyLang();
  const h=new URLSearchParams(location.hash.slice(1));
- if(h.get("access_token")){set("tok",h.get("access_token"));history.replaceState(null,"",location.pathname)}
- token=get("tok");
+ if(h.get("access_token")){set("tok",h.get("access_token"));set("tokexp",String(Date.now()+(+h.get("expires_in")||604800)*1000));history.replaceState(null,"",location.pathname)}
+ token=+get("tokexp")>Date.now()?get("tok"):null;
  if(!token){$("#userBox").innerHTML="";return show("login")}
  try{me=await dapi("/users/@me");guilds=(await dapi("/users/@me/guilds")).filter(g=>g.owner||(BigInt(g.permissions)&0x28n)!==0n)}
  catch(e){del("tok");token=null;return show("login")}
@@ -151,7 +161,7 @@ async function renderServers(){
 }
 const DEF={lang:"en",dailyOn:true,dailyReward:500};
 async function openPanel(id){
- cur=guilds.find(g=>g.id===id);settings={...DEF};
+ cur=guilds.find(g=>g.id===id);settings={...DEF};editing=null;
  if(CONFIG.API_BASE){try{const r=await api("/api/guilds/"+id+"/settings");if(r.ok)settings={...DEF,...await r.json()}}catch(e){}}
  else{try{settings={...DEF,...JSON.parse(get("cfg_"+id)||"{}")}}catch(e){}}
  settings.lang=lang;$("#panelTitle").textContent=cur.name;buildNav();show("panel");tab("ov");
@@ -165,6 +175,53 @@ async function save(){
  document.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;settings[k]=el.type==="checkbox"?el.checked:el.type==="number"?+el.value:el.value});
  toast(await persist()?t(10):"✗");
 }
+const TV={
+en:["Setup TempVoice","Creates this structure automatically in your server:","TempVoice is ready ✓","Setup failed. Make sure the bot is in the server with Manage Channels permission.","Demo mode: connect your backend (API_BASE) so the bot can create the channels. Preview only.","Join \"Create For Voice\" to get your own private voice room."],
+ar:["إعداد الغرف المؤقتة","ينشئ هذه البنية تلقائياً في سيرفرك:","الغرف المؤقتة جاهزة ✓","فشل الإعداد. تأكد أن البوت في السيرفر ولديه صلاحية Manage Channels.","وضع تجريبي: اربط الباكند (API_BASE) ليتمكن البوت من إنشاء القنوات. معاينة فقط.","ادخل إلى \"Create For Voice\" لتحصل على غرفتك الصوتية الخاصة."],
+ma:["سوّي الغرف المؤقتة","غادي يصاوب هاد الهيكل أوتوماتيكيا فالسيرفر ديالك:","الغرف المؤقتة واجدة ✓","فشل الإعداد. تأكد البوط فالسيرفر وعندو صلاحية Manage Channels.","وضع تجريبي: ربط الباكند (API_BASE) باش البوط يصاوب القنوات. معاينة غير.","دخل لـ \"Create For Voice\" باش تاخد الغرفة الصوتية ديالك."],
+ckb:["دامەزراندنی TempVoice","ئەم پ۫کهاتەیە خۆکارانە لە س۫رڤەرەکەت دروست دەکات:","TempVoice ئامادەیە ✓","دامەزراندن سەرنەکەوت. دڵنیابە بۆتەکە لە س۫رڤەرەکەدایە و مۆڵەتی Manage Channels ی هەیە.","دۆخی تاقیکردنەوە: backend (API_BASE) ببەستەرەوە تا بۆتەکە کەناڵەکان دروست بکات. تەنها پ۫شاندانە.","بچۆ ناو \"Create For Voice\" بۆ وەرگرتنی ژووری دەنگی تایبەتی خۆت."],
+bdn:["دامەزراندنا TempVoice","ئەڤ پ۫کهاتە ب خۆکار د س۫رڤەر۫ تە دا دروست دکەت:","TempVoice ئامادەیە ✓","دامەزراندن سەرنەکەفت. بەل۫ بکە بوت د س۫رڤەری دایە و مۆلەتا Manage Channels ھەیە.","دۆخ۫ تاقیکرن۫: backend (API_BASE) ببەستە دا بوت کەناڵان دروست بکەت. تن۫ پیشاندانە.","بچە د \"Create For Voice\" دا بۆ وەرگرتنا ژوورا دەنگ۫ یا تایبەت."]};
+const tv=i=>(TV[lang]||TV.en)[i];
+function tvView(){return '<div class="card"><h2>'+t(13)+'</h2><p class="d">'+t(30)+'</p><p class="d">'+tv(1)+'</p><div class="tree"><div class="tc">📁 LazionC Category</div><div class="tch"># lazion settings</div><div class="tch">🔊 Create For Voice</div></div><p class="d">'+tv(5)+'</p><button class="btn" id="tvBtn">'+tv(0)+'</button><div class="d" id="tvSt" style="margin-top:12px">'+(settings.tvDone?'<span class="ok">'+tv(2)+'</span>':'')+'</div></div>'}
+async function tvSetup(){
+ const st=$("#tvSt"),b=$("#tvBtn");
+ if(!CONFIG.API_BASE){st.textContent=tv(4);return}
+ b.disabled=true;
+ try{const r=await api("/api/guilds/"+cur.id+"/tempvoice/setup",{method:"POST"});
+  if(r.ok){settings.tvDone=true;persist();st.innerHTML='<span class="ok">'+tv(2)+'</span>'}else st.textContent=tv(3)}
+ catch(e){st.textContent=tv(3)}
+ b.disabled=false;
+}
+const CL={
+en:['Commands','Tap a command to customize it for this server.','Enabled','Shortcut','Enabled roles','Disabled roles','Enabled channels','Disabled channels','Roles that can bypass the cooldown','Cooldown (seconds)','Delete the command message automatically','Delete the bot reply after 5 seconds','Save changes','Cancel','Select ..','Add','Moderation','Voice','Economy','Utility'],
+ar:['الأوامر','اضغط على أمر لتخصيصه لهذا السيرفر.','مفعّل','اختصار','الرتب المفعّلة','الرتب غير المفعّلة','الرومات المفعّلة','الرومات غير المفعّلة','الرتب التي تتجاوز الانتظار','مدة الانتظار (ثواني)','حذف رسالة الأمر تلقائياً','حذف رد البوت بعد 5 ثوانٍ','حفظ التغييرات','إلغاء','اختر ..','إضافة','الإدارة','الصوت','الاقتصاد','أدوات'],
+ma:['الأوامر','كليكي على أمر باش تسوّيه لهاد السيرفر.','مفعّل','اختصار','الرتب المفعّلة','الرتب غير المفعّلة','الرومات المفعّلة','الرومات غير المفعّلة','الرتب لي كيتجاوزو الانتظار','مدة الانتظار (ثواني)','مسح ميساج الأمر أوتوماتيكيا','مسح جواب البوط من بعد 5 ثواني','سجّل التغييرات','إلغاء','اختار ..','زيد','الإدارة','الصوت','الاقتصاد','أدوات'],
+ckb:['فەرمانەکان','کلیک لە فەرمانێک بکە بۆ ڕێکخستنی بۆ ئەم سێرڤەرە.','چالاککراو','کورتکراوە','ڕۆڵە چالاککراوەکان','ڕۆڵە ناچالاککراوەکان','ژورە چالاک کراوەکان','ژورە نا چالاک کراوەکان','ئەو ڕۆڵانەی دەتوانن چاوەڕوانی تێپەڕێنن','ماوەی چاوەڕوانی (چرکە)','سڕینەوەی خۆکاری نامەی فەرمان','دوای ٥ چرکە وەڵامی بۆت بسڕەوە','هەڵگرتنی گۆڕانکارییەکان','ڕەتکردنەوە','هەڵبژاردن ..','زیادکردن','بەڕێوەبردن','دەنگ','ئابووری','ئامراز'],
+bdn:['فەرمان','کلیک ل فەرمانەکێ بکە بۆ ڕێکخستنێ بۆ ڤی سێرڤەری.','چالاککری','کورتکری','ڕۆڵێن چالاککری','ڕۆڵێن نەچالاککری','ژوورێن چالاککری','ژوورێن نەچالاککری','ڕۆڵێن دشێن چاڤەڕێکرنێ بورن','دەمێ چاڤەڕێکرنێ (چرکە)','ب خۆکار پەیاما فەرمانێ ژێببە','پشتی ٥ چرکان بەرسڤا بوتی ژێببە','پاراستن','هەلوەشاندن','هەلبژێرە ..','زێدەکرن','بەڕێڤەبرن','دەنگ','ئابووری','ئامراز']};
+const cl=i=>(CL[lang]||CL.en)[i];
+const CMDS=[['moveme','v'],['lock','m'],['unlock','m'],['hide','m'],['show','m'],['profile','e'],['balance','e'],['transfer','e'],['daily','e'],['setprefix','u'],['ban','m'],['unban','m'],['kick','m'],['timeout','m'],['addemoji','u']];
+const CAT={m:16,v:17,e:18,u:19};
+const CDEF={on:true,alias:'',rolesOn:[],rolesOff:[],chOn:[],chOff:[],bypass:[],cd:0,delMsg:false,delReply:false};
+const cget=n=>({...CDEF,...((settings.cmds||{})[n]||{})});
+let editing=null,ec=null,cache={gid:null,role:[],channel:[]};
+function cmdView(){
+ if(editing)return editView();
+ return `<div class='card'><h2>${cl(0)}</h2><p class='d'>${cl(1)}</p><div class='cgrid'>${CMDS.map(c=>`<button class='cbtn' data-c='${c[0]}'><b>/${c[0]}</b><small><i class='dot${cget(c[0]).on?'':' off'}'></i>${cl(CAT[c[1]])}</small></button>`).join('')}</div></div>`;
+}
+const nameOf=(k,v)=>{const o=(cache[k]||[]).find(x=>x.id===v);return o?(k==='role'?'@':'#')+o.name:v};
+function picker(k,l,kind){const o=cache[kind]||[];return `<label>${l}</label><div class='chips'>${ec[k].map((v,i)=>`<span class='chip'>${esc(nameOf(kind,v))}<a data-rm='${k}|${i}'>×</a></span>`).join('')}</div><div class='padd'>${o.length?`<select data-f='${k}'><option value=''>${cl(14)}</option>${o.map(x=>`<option value='${esc(x.id)}'>${kind==='role'?'@':'#'}${esc(x.name)}</option>`).join('')}</select>`:`<input type='text' data-f='${k}' placeholder='${kind==='role'?'Role ID':'Channel ID'}'>`}<button class='btn ghost' data-add='${k}'>${cl(15)}</button></div>`}
+const tgl=(id,on)=>`<label class='sw'><input type='checkbox' id='${id}'${on?' checked':''}><span></span></label>`;
+function editView(){return `<div class='card'><h2 style='direction:ltr;text-align:start'>/${esc(editing)}</h2><div class='row'><span>${cl(2)}</span>${tgl('ecOn',ec.on)}</div><label>${cl(3)}</label><input type='text' id='ecAlias' value='${esc(ec.alias)}' placeholder='${esc(editing)}' style='direction:ltr'>${picker('rolesOn',cl(4),'role')}${picker('rolesOff',cl(5),'role')}${picker('chOn',cl(6),'channel')}${picker('chOff',cl(7),'channel')}${picker('bypass',cl(8),'role')}<label>${cl(9)}</label><input type='number' min='0' id='ecCd' value='${ec.cd}'><div class='row'><span>${cl(10)}</span>${tgl('ecDm',ec.delMsg)}</div><div class='row'><span>${cl(11)}</span>${tgl('ecDr',ec.delReply)}</div><div style='margin-top:14px;display:flex;gap:10px'><button class='btn' id='ecSave'>${cl(12)}</button><button class='btn ghost' id='ecCancel'>${cl(13)}</button></div></div>`}
+function sync(){ec.on=$('#ecOn').checked;ec.alias=$('#ecAlias').value.trim();if(ec.alias[0]==='/')ec.alias=ec.alias.slice(1);ec.cd=Math.max(0,+$('#ecCd').value||0);ec.delMsg=$('#ecDm').checked;ec.delReply=$('#ecDr').checked}
+function renderEdit(){const T=$('#tabs');T.innerHTML=editView();
+ T.querySelectorAll('[data-rm]').forEach(a=>a.onclick=()=>{sync();const p=a.dataset.rm.split('|');ec[p[0]].splice(+p[1],1);renderEdit()});
+ T.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{sync();const k=b.dataset.add,v=(T.querySelector(`[data-f='${k}']`).value||'').trim();if(v&&!ec[k].includes(v))ec[k].push(v);renderEdit()});
+ $('#ecSave').onclick=async()=>{sync();settings.cmds={...(settings.cmds||{}),[editing]:ec};const ok=await persist();editing=null;toast(ok?t(10):'✗');tab('ov')};
+ $('#ecCancel').onclick=()=>{editing=null;tab('ov')}}
+async function openCmd(n){editing=n;ec=JSON.parse(JSON.stringify(cget(n)));
+ if(CONFIG.API_BASE&&cache.gid!==cur.id){cache={gid:cur.id,role:[],channel:[]};try{const r=await Promise.all([api('/api/guilds/'+cur.id+'/roles'),api('/api/guilds/'+cur.id+'/channels')]);if(r[0].ok)cache.role=await r[0].json();if(r[1].ok)cache.channel=await r[1].json()}catch(e){}}
+ renderEdit()}
+function bindCmd(){document.querySelectorAll('.cbtn').forEach(b=>b.onclick=()=>openCmd(b.dataset.c))}
 const TABS=[["ov",12],["tv",13],["wel",14],["am",15],["dly",16],["log",17]];
 function buildNav(){
  $("#nav").innerHTML=TABS.map(x=>'<button data-t="'+x[0]+'">'+t(x[1])+'</button>').join("");
@@ -199,9 +256,9 @@ function showCode(code,at){
 function tab(id){
  curTab=id;clearInterval(timer);
  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===id));
- const v={ov:()=>'<div class="card"><h2>'+esc(cur.name)+'</h2><p class="d">'+t(38)+'</p></div>',tv:()=>soonCard(13,30),wel:()=>soonCard(14,31),am:()=>soonCard(15,32),dly:dailyView,log:()=>soonCard(17,34)};
+ const v={ov:cmdView,tv:tvView,wel:()=>soonCard(14,31),am:()=>soonCard(15,32),dly:dailyView,log:()=>soonCard(17,34)};
  $("#tabs").innerHTML=v[id]();
- const s=$("#saveBtn");if(s)s.onclick=save;
+ const s=$("#saveBtn");if(s)s.onclick=save;const tb=$("#tvBtn");if(tb)tb.onclick=tvSetup;if(id==="ov"){editing?renderEdit():bindCmd()}
  const g=$("#genBtn");if(g){g.onclick=genCode;const k="dly_"+me.id,c=get(k+"_c"),a=+(get(k+"_t")||0);if(c&&Date.now()-a<864e5)showCode(c,a)}
 }
 $("#backBtn").onclick=()=>{cur=null;renderServers()};
