@@ -1,90 +1,211 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090b12" />
-  <meta name="description" content="LazionC — tools, protection, and control for your Discord community." />
-  <title>LazionC — Discord made better</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/src/style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LazionC Bot</title>
+<style>
+:root{--bg:#05070d;--card:#0b1020;--line:#17234a;--text:#e8eeff;--mute:#8a98c4;--blue:#2f6bff;--blue2:#00b3ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#0f2a7a55,transparent),radial-gradient(700px 400px at -10% 110%,#0a3b7a44,transparent),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:26px;position:relative}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--blue2));display:grid;place-items:center;font-style:normal;box-shadow:0 0 20px #2f6bff88}
+.hr{display:flex;align-items:center;gap:10px}
+.btn{border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue2));padding:10px 18px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;display:inline-block;box-shadow:0 4px 18px #2f6bff55;font-family:inherit}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--text)}
+.btn:hover{filter:brightness(1.12)}
+.burger{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:#0b1020;cursor:pointer;display:grid;place-content:center;gap:5px;padding:0}
+.burger span{display:block;width:20px;height:2px;background:var(--blue2);border-radius:2px}
+.menu{position:absolute;top:52px;inset-inline-end:0;background:#0b1020;border:1px solid var(--blue);border-radius:14px;padding:8px;min-width:200px;z-index:20;box-shadow:0 10px 40px #000a}
+.menu small{display:block;color:var(--mute);padding:6px 10px;font-size:12px}
+.menu button{display:block;width:100%;text-align:start;background:none;border:0;color:var(--text);padding:10px;border-radius:8px;cursor:pointer;font-size:14px;font-family:inherit}
+.menu button:hover{background:#12204a}.menu button.on{background:#10224f;color:var(--blue2);font-weight:700}
+.user{display:flex;align-items:center;gap:8px;font-size:14px}
+.user img,.pav{border-radius:50%;border:2px solid var(--blue);width:34px;height:34px}
+.hero{text-align:center;padding:60px 10px}
+.hero h1{font-size:clamp(28px,6vw,50px);margin:0 0 12px;background:linear-gradient(90deg,#fff,var(--blue2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);max-width:520px;margin:0 auto 26px;line-height:1.7}
+h2{margin:0 0 14px;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,var(--card),#080c18);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.srv{text-align:center;transition:.2s;margin:0}.srv:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 8px 30px #2f6bff33}
+.ic{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;background:#12204a;display:grid;place-items:center;font-weight:800;font-size:22px;overflow:hidden}.ic img{width:100%;height:100%}
+.srv b{display:block;margin-bottom:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.prof .pav{width:72px;height:72px}
+.prof .nm{font-size:20px;font-weight:800;flex:1;min-width:120px}
+.st{background:#0a1430;border:1px solid var(--line);border-radius:12px;padding:10px 16px;text-align:center}
+.st b{display:block;font-size:22px;color:var(--blue2)}.st span{font-size:12px;color:var(--mute)}
+.layout{display:grid;grid-template-columns:210px 1fr;gap:16px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.nav{flex-direction:row!important;overflow-x:auto}}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav button{background:transparent;border:1px solid transparent;color:var(--mute);text-align:start;padding:11px 14px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap;font-family:inherit}
+.nav button.on{background:#10224f;color:#fff;border-color:var(--blue)}
+label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px;font-weight:600}
+input[type=text],input[type=number]{width:100%;background:#060a16;border:1px solid var(--line);color:var(--text);padding:11px 12px;border-radius:10px;font-size:14px;font-family:inherit}
+input:focus{outline:2px solid var(--blue);border-color:transparent}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.sw{position:relative;width:46px;height:26px;flex:none;margin:0}.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#1a2547;border-radius:30px;transition:.2s;cursor:pointer}
+.sw span:before{content:"";position:absolute;width:20px;height:20px;inset-inline-start:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:linear-gradient(135deg,var(--blue),var(--blue2))}
+.sw input:checked+span:before{inset-inline-start:23px}
+.soon{display:inline-block;background:#10224f;border:1px solid var(--blue);color:var(--blue2);padding:6px 14px;border-radius:30px;font-size:13px;font-weight:700;margin-top:6px}
+.d{color:var(--mute);line-height:1.7;font-size:14px;margin:0 0 10px}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:24px;letter-spacing:3px;background:#060a16;border:1px dashed var(--blue);border-radius:12px;padding:14px;text-align:center;color:var(--blue2);margin:12px 0;direction:ltr}
+.cmd{direction:ltr;text-align:start;font-family:ui-monospace,Menlo,monospace;color:var(--mute);font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:#0e1a3d;border:1px solid var(--blue);padding:12px 20px;border-radius:12px;transition:.3s;z-index:30}
+.toast.show{transform:translate(-50%,0)}
+.note{background:#0c1a3d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--mute);font-size:13px;line-height:1.5;margin-bottom:16px}
+.hide{display:none!important}.back{background:none;border:0;color:var(--blue2);cursor:pointer;font-size:14px;margin-bottom:14px;padding:0;font-family:inherit}
+</style>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="nav-wrap">
-    <nav class="nav container">
-      <a class="brand" href="#"><span class="brand-mark">L</span><span>Lazion<span class="brand-c">C</span></span></a>
-      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
-      <div class="nav-links">
-        <a href="#features">Features</a><a href="#commands">Commands</a><a href="#faq">FAQ</a>
-        <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
-      </div>
-      <a class="button button-small button-outline" href="#invite">Invite bot <span>↗</span></a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero container">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> YOUR SERVER, UPGRADED</div>
-        <h1>Make your Discord<br>community <span class="gradient-text">unstoppable.</span></h1>
-        <p class="hero-lead">Meet LazionC — a smarter way to manage, protect, and grow your Discord server. Everything your community needs, in one place.</p>
-        <div class="hero-actions" id="invite">
-          <a class="button button-primary" href="https://discord.com/developers/applications" target="_blank" rel="noreferrer">Add to Discord <span>↗</span></a>
-          <a class="button button-ghost" href="#features">Explore features <span>↓</span></a>
-        </div>
-        <div class="social-proof"><div class="avatars"><i>L</i><i>Z</i><i>+</i></div><span>Built for communities that want more.</span></div>
-      </div>
-      <div class="hero-art">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="bot-card">
-          <div class="bot-card-top"><div class="bot-avatar">L</div><div><strong>LazionC</strong><small>BOT · ONLINE</small></div><span class="online-dot"></span></div>
-          <div class="bot-greeting">Hey there! <span>✦</span><br><b>Ready to level up?</b><p>Your server is looking good today.</p></div>
-          <div class="stat-grid"><div><small>Members</small><strong>2,481</strong><em>↗ 12.8%</em></div><div><small>Protection</small><strong>Active</strong><em class="safe">● All clear</em></div></div>
-          <div class="activity"><div class="activity-head"><b>Server activity</b><small>THIS WEEK</small></div><div class="bars"><i style="height:35%"></i><i style="height:58%"></i><i style="height:45%"></i><i style="height:78%"></i><i style="height:62%"></i><i style="height:94%"></i><i style="height:72%"></i></div><div class="days"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div></div>
-        </div>
-        <div class="floating-tag tag-top">✦ Smart moderation</div><div class="floating-tag tag-bottom"><span class="online-dot"></span> Systems operational</div>
-      </div>
-    </section>
-
-    <section class="metrics container"><div><strong>24/7</strong><span>Always on</span></div><div><strong>All-in-one</strong><span>Server toolkit</span></div><div><strong>Secure</strong><span>Community first</span></div><div><strong>Simple</strong><span>Easy to manage</span></div></section>
-
-    <section class="section container" id="features">
-      <div class="section-heading"><div class="eyebrow">WHAT YOU GET</div><h2>One bot. <span class="gradient-text">More possibilities.</span></h2><p>Powerful tools designed to keep your server running smoothly.</p></div>
-      <div class="feature-grid">
-        <article class="feature-card"><div class="feature-icon purple">⌘</div><h3>Smart moderation</h3><p>Keep conversations healthy with helpful moderation tools and configurable safeguards.</p><a href="#commands">Explore tools <span>↗</span></a></article>
-        <article class="feature-card"><div class="feature-icon blue">◈</div><h3>Server protection</h3><p>Give your community another layer of protection with configurable security features.</p><a href="#commands">Explore tools <span>↗</span></a></article>
-        <article class="feature-card"><div class="feature-icon pink">✧</div><h3>Custom experience</h3><p>Make the bot fit your server with settings and features that suit your community.</p><a href="#commands">Explore tools <span>↗</span></a></article>
-        <article class="feature-card"><div class="feature-icon green">⌁</div><h3>Activity insights</h3><p>See useful server information and understand how your community is growing.</p><a href="#commands">Explore tools <span>↗</span></a></article>
-        <article class="feature-card"><div class="feature-icon orange">⚙</div><h3>Easy configuration</h3><p>Keep important server settings organized and straightforward to manage.</p><a href="#commands">Explore tools <span>↗</span></a></article>
-        <article class="feature-card"><div class="feature-icon cyan">♡</div><h3>Community support</h3><p>Build a welcoming space with useful utilities for members and moderators.</p><a href="#commands">Explore tools <span>↗</span></a></article>
-      </div>
-    </section>
-
-    <section class="command-section" id="commands"><div class="container command-layout">
-      <div><div class="eyebrow">MADE TO BE SIMPLE</div><h2>Powerful tools.<br><span class="gradient-text">Simple commands.</span></h2><p>Get started with a few easy commands. Replace these examples with the real commands supported by your bot.</p><a class="button button-outline" href="https://discord.com/developers/applications" target="_blank" rel="noreferrer">Set up your bot ↗</a></div>
-      <div class="command-box"><div class="command-top"><span class="window-dots">● ● ●</span><span>LAZIONC / COMMANDS</span><span>•••</span></div>
-        <div class="command-row"><span class="slash">/</span><div><b>help</b><small>View available commands</small></div><kbd>GENERAL</kbd></div>
-        <div class="command-row"><span class="slash">/</span><div><b>serverinfo</b><small>See information about this server</small></div><kbd>UTILITY</kbd></div>
-        <div class="command-row"><span class="slash">/</span><div><b>moderation</b><small>Open moderation tools</small></div><kbd>ADMIN</kbd></div>
-        <div class="command-row"><span class="slash">/</span><div><b>settings</b><small>Configure LazionC</small></div><kbd>ADMIN</kbd></div>
-        <p class="notice">Demo commands — connect your actual Discord bot before publishing.</p>
-      </div>
-    </div></section>
-
-    <section class="section container" id="faq"><div class="section-heading"><div class="eyebrow">GOT QUESTIONS?</div><h2>Frequently asked <span class="gradient-text">questions.</span></h2></div>
-      <div class="faq-list">
-        <details><summary>What is LazionC?<span>＋</span></summary><p>LazionC is a Discord bot website starter. Add your real bot features, invite link, and support community details before launch.</p></details>
-        <details><summary>How do I add LazionC to my server?<span>＋</span></summary><p>Use the official Discord OAuth2 invite URL configured by the bot owner. The current button is a placeholder.</p></details>
-        <details><summary>Does the dashboard work yet?<span>＋</span></summary><p>This starter includes the public website pages. A live dashboard requires a backend and Discord OAuth2 configuration.</p></details>
-        <details><summary>Where can I read the policies?<span>＋</span></summary><p>Visit the Privacy Policy and Terms of Service pages using the links in the navigation or footer.</p></details>
-      </div>
-    </section>
-
-    <section class="cta container"><div><div class="eyebrow">READY WHEN YOU ARE</div><h2>Give your server the <span class="gradient-text">LazionC</span> touch.</h2><p>Bring your community tools together and make every day easier.</p></div><a class="button button-primary" href="#invite">Get started <span>↗</span></a></section>
-  </main>
-  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark">L</span><span>Lazion<span class="brand-c">C</span></span></a><span>© <span id="year"></span> LazionC. All rights reserved.</span><div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#faq">Support</a></div></div></footer>
-  <script type="module" src="/src/main.js"></script>
-</body></html>
+<div class="wrap">
+<header>
+ <div class="logo"><i>⚡</i><span id="botName"></span></div>
+ <div class="hr"><div id="userBox"></div><button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button></div>
+ <div class="menu hide" id="menu"></div>
+</header>
+<section id="vLogin" class="hero hide"><h1 data-i="1"></h1><p data-i="2"></p><button class="btn" id="loginBtn" data-i="3"></button></section>
+<section id="vServers" class="hide">
+ <div class="card prof" id="profile"></div>
+ <h2 data-i="5"></h2><div class="note" id="srvNote"></div><div class="grid" id="srvGrid"></div>
+</section>
+<section id="vPanel" class="hide">
+ <button class="back" id="backBtn" data-i="8"></button><h2 id="panelTitle"></h2>
+ <div class="layout"><div class="nav" id="nav"></div><div id="tabs"></div></div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* Only PUBLIC values here. Never put the bot token or client secret in this file. */
+const CONFIG={CLIENT_ID:"1579191500544147519",API_BASE:"",PERMISSIONS:"8"};
+const REDIRECT=location.origin+location.pathname;
+const LANGS=[["ar","عربي","rtl"],["ma","عربي مغربي","rtl"],["en","English","ltr"],["ckb","کوردی سۆرانی","rtl"],["bdn","کوردی بادینی","rtl"]];
+const T={
+en:["LazionC Bot","Manage your bot, your way.","Log in with Discord, add LazionC Bot to your server and customize it from one dashboard.","Login with Discord","Logout","Select a server","Add Bot","Configure","← All servers","Save changes","Saved ✓","Coming Soon","Overview","TempVoice","Welcome & Inviter","Auto Message","Daily LC","Log Server","Language","My Profile","Balance","Account Level","Enable","Daily reward (LC)","Get my code","Your code","Copy","Copied ✓","Type in the server:","Next code in","Temporary voice channels for your members.","Welcome new members and track who invited them.","Send automatic scheduled messages.","Every 24 hours you get a code. Copy it and type daily CODE in the server to receive your daily LC.","Track everything happening in your server.","No servers found that you can manage.","Demo mode: connect your backend (API_BASE) to detect servers that have the bot.","Features","Pick a feature from the menu to configure it for this server."],
+ar:["بوت لازيون سي","تحكم ببوتك بطريقتك.","سجّل الدخول بديسكورد، أضف بوت لازيون سي لسيرفرك وخصّصه من لوحة واحدة.","تسجيل الدخول بديسكورد","تسجيل الخروج","اختر سيرفر","إضافة البوت","إعداد","← كل السيرفرات","حفظ التغييرات","تم الحفظ ✓","قريباً","نظرة عامة","غرف صوتية مؤقتة","الترحيب والدعوات","رسالة تلقائية","الجائزة اليومية","سجل السيرفر","اللغة","ملفي الشخصي","الرصيد","مستوى الحساب","تفعيل","الجائزة اليومية (LC)","احصل على الكود","الكود الخاص بك","نسخ","تم النسخ ✓","اكتب في السيرفر:","الكود التالي بعد","غرف صوتية مؤقتة لأعضائك.","رحّب بالأعضاء الجدد وتتبّع من دعاهم.","أرسل رسائل تلقائية مجدولة.","كل 24 ساعة تحصل على كود. انسخه واكتب daily الكود في السيرفر لتستلم جائزتك اليومية.","تتبّع كل ما يحدث في سيرفرك.","لا توجد سيرفرات يمكنك إدارتها.","وضع تجريبي: اربط الباكند (API_BASE) لمعرفة السيرفرات التي فيها البوت.","الميزات","اختر ميزة من القائمة لإعدادها لهذا السيرفر."],
+ma:["بوط لازيون سي","تحكم فبوطك بحالتك.","دخل بديسكورد، زيد بوط لازيون سي فالسيرفر ديالك وسوّيه من لوحة وحدة.","دخول بديسكورد","خروج","اختار سيرفر","زيد البوط","إعدادات","← كاع السيرفرات","سجّل التغييرات","تسجّل ✓","قريبا","نظرة عامة","غرف صوتية مؤقتة","الترحيب والدعوات","ميساج أوتوماتيكي","الهدية اليومية","سجل السيرفر","اللغة","البروفايل ديالي","الرصيد","ليفل الحساب","فعّل","الهدية اليومية (LC)","عطيني الكود","الكود ديالك","نسخ","تنسخ ✓","كتب فالسيرفر:","الكود الجاي من بعد","غرف صوتية مؤقتة للأعضاء ديالك.","رحّب بالأعضاء الجداد وشوف شكون عراهم.","صيفط ميساجات أوتوماتيكية.","كل 24 ساعة كتعطيك كود. نسخو وكتب daily الكود فالسيرفر باش تاخد الهدية ديالك.","تبع كلشي كيوقع فالسيرفر ديالك.","ما كاين حتى سيرفر تقدر تسيرو.","وضع تجريبي: ربط الباكند (API_BASE) باش نعرفو فين كاين البوط.","المميزات","اختار ميزة من اللائحة باش تسوّيها."],
+ckb:["بۆتی لازیۆن سی","بۆتەکەت بەو شێوەیەی دەتەوێت بەڕێوەببە.","بە دیسکۆرد بچۆ ژوورەوە، بۆتی لازیۆن سی زیادبکە بۆ سێرڤەرەکەت و لە یەک داشبۆرد ڕێکیبخە.","چوونەژوورەوە بە دیسکۆرد","چوونەدەرەوە","سێرڤەرێک هەڵبژێرە","زیادکردنی بۆت","ڕێکخستن","← هەموو سێرڤەرەکان","پاشەکەوتکردن","پاشەکەوت کرا ✓","بەزوویی","گشتی","دەنگی کاتی","بەخێرهاتن و بانگهێشتکەر","نامەی ئۆتۆماتیک","Daily LC","تۆماری سێرڤەر","زمان","پرۆفایلەکەم","باڵانس","لێڤڵی ئەکاونت","چالاککردن","پارەی ڕۆژانە (LC)","کۆدەکەم وەربگرە","کۆدەکەت","کۆپی","کۆپی کرا ✓","لە سێرڤەر بنووسە:","کۆدی داهاتوو دوای","ژووری دەنگی کاتی بۆ ئەندامەکانت.","بەخێرهاتنی ئەندامە نوێیەکان و زانینی کێ بانگهێشتی کردوون.","ناردنی نامەی ئۆتۆماتیکی کاتبەند.","هەر ٢٤ کاتژمێر کۆدێکت دەدرێتێ. کۆپی بکە و لە سێرڤەر daily کۆدەکە بنووسە بۆ وەرگرتنی پارەی ڕۆژانە.","هەموو ڕووداوەکانی سێرڤەرەکەت تۆمار بکە.","هیچ سێرڤەرێک نەدۆزرایەوە کە بتوانیت بەڕێوەی ببەیت.","دۆخی تاقیکردنەوە: backend (API_BASE) ببەستەرەوە.","تایبەتمەندییەکان","تایبەتمەندییەک لە مێنیو هەڵبژێرە."],
+bdn:["بوتێ لازیۆن سی","بوتێ خوە ب ڕێکا خوە بەڕێڤە ببە.","ب دیسکۆرد بچە ژۆر، بوتێ لازیۆن سی بۆ سێرڤەرێ خوە زێدە بکە و ژ یەک داشبۆرد ڕێک بخە.","چوونە ژۆر ب دیسکۆرد","چوونە دەر","سێرڤەرەکێ هەلبژێرە","زێدەکرنا بوتی","ڕێکخستن","← هەمی سێرڤەر","پاراستن","هاتە پاراستن ✓","نوکە دێ هێت","گشتی","دەنگێ دەمکی","بخێرهاتن و بانگهێشتکەر","پەیاما ئۆتۆماتیک","Daily LC","تۆمارا سێرڤەری","زمان","پرۆفایلێ من","باڵانس","لێڤڵێ ئەکاونتی","چالاککرن","پارەیێ ڕۆژانە (LC)","کۆدا خوە وەرگرە","کۆدا تە","کۆپی","هاتە کۆپیکرن ✓","د سێرڤەری دا بنڤیسە:","کۆدا پاشتر پشتی","ژوورێن دەنگێ دەمکی بۆ ئەندامێن تە.","بخێرهاتنا ئەندامێن نوی و دیتنا کێ بانگ کرینە.","هنارتنا پەیامێن ئۆتۆماتیک.","هەر ٢٤ دەمژمێران کۆدەکێ دێ هێتە دان. کۆپی بکە و د سێرڤەری دا daily کۆدەکە بنڤیسە.","هەمی ڕووداوێن سێرڤەرێ خوە تۆمار بکە.","چ سێرڤەر نەهاتنە دیتن.","دۆخێ تاقیکرنێ: backend (API_BASE) ببەستە.","تایبەتمەندی","تایبەتمەندیەکێ ژ لیستێ هەلبژێرە."]};
+const $=s=>document.querySelector(s);
+const mem={};
+const get=k=>{try{return sessionStorage.getItem(k)}catch(e){return mem[k]||null}};
+const set=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){mem[k]=v}};
+const del=k=>{try{sessionStorage.removeItem(k)}catch(e){delete mem[k]}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang=get("lang")||"en",view="login",token=null,me=null,guilds=[],cur=null,settings={},curTab="ov",prof={balance:0,level:1};
+const t=i=>(T[lang]||T.en)[i];
+const toast=m=>{const e=$("#toast");e.textContent=m;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),1800)};
+const show=v=>{view=v;$("#vLogin").classList.toggle("hide",v!=="login");$("#vServers").classList.toggle("hide",v!=="servers");$("#vPanel").classList.toggle("hide",v!=="panel")};
+function applyLang(){
+ const L=LANGS.find(l=>l[0]===lang)||LANGS[2];
+ document.documentElement.lang=lang==="ckb"||lang==="bdn"?"ku":lang==="ma"?"ar":lang;document.documentElement.dir=L[2];
+ document.title=t(0);$("#botName").textContent=t(0);
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(+e.dataset.i));
+ $("#menu").innerHTML='<small>'+t(18)+'</small>'+LANGS.map(l=>'<button data-l="'+l[0]+'" class="'+(l[0]===lang?"on":"")+'">'+l[1]+'</button>').join("");
+ document.querySelectorAll("#menu button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+ if(me)$("#outBtn").textContent=t(4);
+}
+function setLang(l){
+ lang=l;set("lang",l);$("#menu").classList.add("hide");applyLang();
+ if(view==="servers")renderServers();
+ if(view==="panel"){settings.lang=l;persist();buildNav();tab(curTab)}
+}
+$("#burger").onclick=e=>{e.stopPropagation();$("#menu").classList.toggle("hide")};
+document.addEventListener("click",e=>{if(!e.target.closest("#menu"))$("#menu").classList.add("hide")});
+$("#loginBtn").onclick=()=>{location.href="https://discord.com/oauth2/authorize?client_id="+CONFIG.CLIENT_ID+"&response_type=token&scope=identify%20guilds&redirect_uri="+encodeURIComponent(REDIRECT)};
+const inviteUrl=g=>"https://discord.com/oauth2/authorize?client_id="+CONFIG.CLIENT_ID+"&permissions="+CONFIG.PERMISSIONS+"&integration_type=0&scope=bot"+(g?"&guild_id="+g+"&disable_guild_select=true":"");
+async function dapi(p){const r=await fetch("https://discord.com/api/v10"+p,{headers:{Authorization:"Bearer "+token}});if(!r.ok)throw 0;return r.json()}
+const api=(p,o={})=>fetch(CONFIG.API_BASE+p,{...o,headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"}});
+async function init(){
+ applyLang();
+ const h=new URLSearchParams(location.hash.slice(1));
+ if(h.get("access_token")){set("tok",h.get("access_token"));history.replaceState(null,"",location.pathname)}
+ token=get("tok");
+ if(!token){$("#userBox").innerHTML="";return show("login")}
+ try{me=await dapi("/users/@me");guilds=(await dapi("/users/@me/guilds")).filter(g=>g.owner||(BigInt(g.permissions)&0x28n)!==0n)}
+ catch(e){del("tok");token=null;return show("login")}
+ $("#userBox").innerHTML='<div class="user"><button class="btn ghost" id="outBtn"></button></div>';
+ $("#outBtn").onclick=()=>{del("tok");location.hash="";location.reload()};
+ applyLang();
+ if(CONFIG.API_BASE){try{const r=await api("/api/profile");if(r.ok)prof={...prof,...await r.json()}}catch(e){}}
+ renderServers();
+}
+async function renderServers(){
+ show("servers");
+ const av=me.avatar?"https://cdn.discordapp.com/avatars/"+me.id+"/"+me.avatar+".png?size=128":"https://cdn.discordapp.com/embed/avatars/0.png";
+ $("#profile").innerHTML='<img class="pav" src="'+av+'" alt=""><div class="nm">'+esc(me.global_name||me.username)+'<div class="d" style="margin:2px 0 0;font-weight:400">'+t(19)+'</div></div><div class="st"><b>'+Number(prof.balance).toLocaleString()+' LC</b><span>'+t(20)+'</span></div><div class="st"><b>'+esc(prof.level)+'</b><span>'+t(21)+'</span></div>';
+ $("#srvNote").textContent=CONFIG.API_BASE?"":t(36);$("#srvNote").classList.toggle("hide",!!CONFIG.API_BASE);
+ let inBot=null;
+ if(CONFIG.API_BASE){try{const r=await api("/api/bot-guilds");if(r.ok)inBot=await r.json()}catch(e){}}
+ $("#srvGrid").innerHTML=guilds.length?guilds.map(g=>{
+  const ic=g.icon?'<img src="https://cdn.discordapp.com/icons/'+g.id+"/"+g.icon+'.png?size=128" alt="">':esc(g.name.slice(0,2).toUpperCase());
+  const has=inBot?inBot.includes(g.id):null;
+  const b=has===false?'<a class="btn" target="_blank" rel="noopener" href="'+inviteUrl(g.id)+'">+ '+t(6)+'</a>':'<button class="btn" data-id="'+g.id+'">'+t(7)+'</button>'+(has===null?' <a class="btn ghost" target="_blank" rel="noopener" href="'+inviteUrl(g.id)+'">+</a>':'');
+  return '<div class="card srv"><div class="ic">'+ic+'</div><b>'+esc(g.name)+'</b>'+b+'</div>'}).join(""):'<div class="card">'+t(35)+'</div>';
+ document.querySelectorAll("#srvGrid button[data-id]").forEach(b=>b.onclick=()=>openPanel(b.dataset.id));
+}
+const DEF={lang:"en",dailyOn:true,dailyReward:500};
+async function openPanel(id){
+ cur=guilds.find(g=>g.id===id);settings={...DEF};
+ if(CONFIG.API_BASE){try{const r=await api("/api/guilds/"+id+"/settings");if(r.ok)settings={...DEF,...await r.json()}}catch(e){}}
+ else{try{settings={...DEF,...JSON.parse(get("cfg_"+id)||"{}")}}catch(e){}}
+ settings.lang=lang;$("#panelTitle").textContent=cur.name;buildNav();show("panel");tab("ov");
+}
+async function persist(){
+ if(!cur)return true;
+ if(CONFIG.API_BASE){try{return (await api("/api/guilds/"+cur.id+"/settings",{method:"POST",body:JSON.stringify(settings)})).ok}catch(e){return false}}
+ set("cfg_"+cur.id,JSON.stringify(settings));return true;
+}
+async function save(){
+ document.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;settings[k]=el.type==="checkbox"?el.checked:el.type==="number"?+el.value:el.value});
+ toast(await persist()?t(10):"✗");
+}
+const TABS=[["ov",12],["tv",13],["wel",14],["am",15],["dly",16],["log",17]];
+function buildNav(){
+ $("#nav").innerHTML=TABS.map(x=>'<button data-t="'+x[0]+'">'+t(x[1])+'</button>').join("");
+ document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+}
+const soonCard=(n,d)=>'<div class="card"><h2>'+t(n)+'</h2><p class="d">'+t(d)+'</p><span class="soon">'+t(11)+'</span></div>';
+const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,"0")).join(":")};
+let timer=null;
+function dailyView(){
+ return '<div class="card"><h2>'+t(16)+'</h2><p class="d">'+t(33)+'</p>'+
+ '<div class="row"><span>'+t(22)+'</span><label class="sw"><input type="checkbox" data-k="dailyOn"'+(settings.dailyOn?" checked":"")+'><span></span></label></div>'+
+ '<label>'+t(23)+'</label><input type="number" min="1" data-k="dailyReward" value="'+settings.dailyReward+'">'+
+ '<div style="margin-top:16px"><button class="btn" id="saveBtn">'+t(9)+'</button></div></div>'+
+ '<div class="card"><button class="btn" id="genBtn">'+t(24)+'</button><div id="codeBox"></div></div>';
+}
+async function genCode(){
+ const k="dly_"+me.id,last=+(get(k+"_t")||0),now=Date.now();
+ let code=get(k+"_c");
+ if(!code||now-last>=864e5){
+  if(CONFIG.API_BASE){try{const r=await api("/api/daily/code",{method:"POST",body:JSON.stringify({guild:cur.id})});if(r.ok){const j=await r.json();code=j.code}}catch(e){}}
+  if(!code||now-last>=864e5&&!CONFIG.API_BASE){const a=new Uint32Array(1);crypto.getRandomValues(a);code=a[0].toString(36).toUpperCase().padStart(7,"X").slice(0,7)}
+  set(k+"_c",code);set(k+"_t",String(now));
+ }
+ showCode(code,+get(k+"_t"));
+}
+function showCode(code,at){
+ const box=$("#codeBox");if(!box)return;
+ box.innerHTML='<label>'+t(25)+'</label><div class="code">'+esc(code)+'</div><div class="row"><span class="cmd">'+t(28)+' daily '+esc(code)+'</span><button class="btn ghost" id="cpBtn">'+t(26)+'</button></div><div class="d" id="cd"></div>';
+ $("#cpBtn").onclick=()=>{const txt="daily "+code;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).catch(()=>{}).finally(()=>toast(t(27)))};
+ clearInterval(timer);const upd=()=>{const el=$("#cd");if(!el)return clearInterval(timer);el.textContent=t(29)+" "+fmt(at+864e5-Date.now())};upd();timer=setInterval(upd,1000);
+}
+function tab(id){
+ curTab=id;clearInterval(timer);
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===id));
+ const v={ov:()=>'<div class="card"><h2>'+esc(cur.name)+'</h2><p class="d">'+t(38)+'</p></div>',tv:()=>soonCard(13,30),wel:()=>soonCard(14,31),am:()=>soonCard(15,32),dly:dailyView,log:()=>soonCard(17,34)};
+ $("#tabs").innerHTML=v[id]();
+ const s=$("#saveBtn");if(s)s.onclick=save;
+ const g=$("#genBtn");if(g){g.onclick=genCode;const k="dly_"+me.id,c=get(k+"_c"),a=+(get(k+"_t")||0);if(c&&Date.now()-a<864e5)showCode(c,a)}
+}
+$("#backBtn").onclick=()=>{cur=null;renderServers()};
+init();
+</script>
+</body>
+</html>
